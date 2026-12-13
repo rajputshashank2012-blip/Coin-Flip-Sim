@@ -1,0 +1,54 @@
+#SETUP
+import random
+import tkinter as tk
+coin = ["HEADS","TAILS"]
+head_count = 0
+tail_count = 0
+flip_count = 0
+app = tk.Tk()
+app.geometry('400x400')
+app.title('Experiment Simulator')
+app.resizable(width=False,height=False)
+app.configure(bg='lightblue')
+#FUNCTIOINS
+def clear():
+global head_count
+global tail_count
+global flip_count
+display.config(state='normal')
+head_count *= 0
+tail_count *= 0
+flip_count *= 0
+display.delete('1.0',tk.END)
+display.insert('1.0', 'Click It to Flip it !')
+display.config(state='disabled')
+def flip():
+global head_count
+global tail_count
+global flip_count
+flipped_coin = random.choice(coin)
+if flipped_coin == "HEADS":
+head_count += 1
+flip_count += 1
+else :
+tail_count += 1
+flip_count += 1
+message = (f"You Got = {flipped_coin}\nHeads - {head_count}\nTails - {tail_count}\n\nTotal flips - {flip_count}")
+display.config(state='normal')
+display.delete('1.0',tk.END)
+display.insert('1.0', message)
+display.config(state='disabled')
+#MAIN
+label = tk.Label(app,text='COIN FLIP SIMU.',font=("Arial",18))
+label.pack(padx=5,pady=5)
+
+display = tk.Text(app,font=('Arial',18),height=10,width=20)
+display.pack(padx=5,pady=5)
+display.config(state='disabled')
+
+flip_btn = tk.Button(app,text='FLIP',font=('Arial',16),bg='yellow',fg='black',command=flip)
+flip_btn.pack(padx=5,pady=5,side='left')
+
+clear_btn = tk.Button(app,text='CLEAR',font=('Arial',16),bg='red',command=clear)
+clear_btn.pack(padx=5,pady=5,side='left')
+app.mainloop()
